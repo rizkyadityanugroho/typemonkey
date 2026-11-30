@@ -61,6 +61,14 @@ This project uses `flutter_test` and Riverpod:
 flutter test
 ```
 
+With coverage:
+
+```bash
+flutter test --coverage   # writes coverage/lcov.info (gitignored)
+```
+
+Current coverage: **90% of handwritten lines** in the domain, application and data layers (39 tests, generated files excluded). The `presentation/` widgets and `main.dart` are not covered yet. CI uploads `lcov.info` as an artifact on every run.
+
 ## Project Structure
 
 - `lib/features/*/domain` – Core models and state (text, practice state)
