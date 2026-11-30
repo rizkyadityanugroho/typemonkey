@@ -53,5 +53,11 @@ jobs:
       - name: Create dummy .env
         run: echo "DUMMY=true" > .env
 
-      - name: 🔬 Run tests
-        run: flutter test
+      - name: 🔬 Run tests with coverage
+        run: flutter test --coverage
+
+      - name: 📊 Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
